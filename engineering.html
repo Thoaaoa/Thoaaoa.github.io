@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering — Thomas Trautmann</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M1 17 L9 5 L13 10 L17 3 L25 17 Z" fill="none" stroke="#2f5d50" stroke-width="2" stroke-linejoin="round"/></svg>Thomas Trautmann</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="mobility.html">Mobility</a></li>
+    <li><a href="civic.html">Civic Engagement</a></li>
+    <li><a href="sport.html">Sport & Life</a></li>
+    <li><a href="career.html">Career</a></li>
+    <li><a class="ppp" href="ppp.html">PPP</a></li>
+  </ul>
+</div></nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <p class="coords mono fade">Engineering course</p>
+    <h1 class="fade" style="animation-delay:.15s">Studies & projects</h1>
+    <p class="lead fade" style="animation-delay:.3s">Digital Sciences engineering degree at ENSEEIHT (Toulouse INP), telecommunications major. Below: my academic path, then each project told the same way — context, my role, method, result and what I learned.</p>
+  </div>
+  <div class="ridges" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="var(--ridge1)" d="M0 70 L160 40 L300 62 L460 25 L600 58 L760 30 L900 60 L1060 22 L1220 55 L1440 35 V120 H0 Z"/></svg>
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="var(--ridge2)" d="M0 100 L180 78 L340 96 L520 70 L680 95 L860 74 L1020 98 L1200 76 L1440 92 V120 H0 Z"/></svg>
+  </div>
+</header>
+
+<section>
+  <div class="wrap two">
+    <div class="reveal">
+      <div class="head"><span class="k mono">Academic path</span><h2>Timeline</h2></div>
+      <div class="timeline">
+        <div class="ev"><span class="when mono">2025 — today</span><h3>ENSEEIHT · Toulouse INP</h3><p>Engineering degree in Digital Sciences (Sciences du Numérique), telecommunications major. Currently in M1.</p></div>
+        <div class="ev"><span class="when mono">2023 — 2025</span><h3>Preparatory classes · PTSI</h3><p>Physics, technology and engineering science — Lycée Déodat de Séverac, Toulouse.</p></div>
+        <div class="ev"><span class="when mono">2020 — 2023</span><h3>French Baccalaureate, with honours</h3><p>Mathematics and physics-chemistry — Lycée Pierre de Fermat, Toulouse.</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="head"><span class="k mono">M1 · semester 7</span><h2>What I study now</h2></div>
+      <div class="tk">
+        <div><b>Networks</b>Local area networks, telecommunication networks, the Internet, graph theory, network interconnection project</div>
+        <div><b>Digital communications</b>Channel modelling and equalisation, OFDM, channel and source coding, receivers</div>
+        <div><b>Software</b>Model-driven engineering and verification, middleware, web applications</div>
+        <div><b>Modelling</b>Modelling and simulation</div>
+      </div>
+      <p class="sum" style="margin-top:18px">What I enjoy most this year: networks — understanding how Ethernet, packets and routers really work. The interconnection project, where we build and connect networks between groups, is directly linked to my <a href="#netconfig" style="color:var(--pine);font-weight:600">network configuration generator</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="head reveal"><span class="k mono">Projects</span><h2>Project details</h2><p>Personal projects first, then school projects.</p></div>
+
+    <article class="detail reveal" id="garmin">
+      <div class="top"><h3>Garmin Sleep Score</h3><span class="kind mono">Personal · 2026</span></div>
+      <p class="sum">A daily sleep score out of 100, computed from the Garmin Connect API and displayed on a watch that doesn't offer one natively.</p>
+      <div class="chips"><span>Python</span><span>Monkey C</span><span>REST API</span><span>GitHub Pages</span></div>
+      <details><summary>Read more</summary>
+      <dl class="steps">
+        <dt>Context</dt><dd>My Garmin Forerunner 55 records sleep, but unlike higher-end models it doesn't give a sleep score — and the watch's app platform doesn't let third-party apps read sleep stages.</dd>
+        <dt>Goal</dt><dd>Get a reliable daily sleep score on the watch anyway.</dd>
+        <dt>Method</dt><dd><ul>
+          <li>Retrieve last night's data from the Garmin Connect API in Python.</li>
+          <li>Design a score out of 100 from six weighted components based on sleep research (duration, deep and REM sleep, awakenings…).</li>
+          <li>Publish the result as a small JSON file on GitHub Pages.</li>
+          <li>Write a Connect IQ widget in Monkey C that fetches and displays the score on the watch.</li>
+        </ul></dd>
+        <dt>Automation</dt><dd>A scheduled task runs the script every day, retries hourly if the night's data isn't ready yet, and publishes the new score automatically.</dd>
+        <dt>Result</dt><dd>A complete chain from the API to my wrist, working on a watch that doesn't support the feature natively.</dd>
+        <dt>Lessons</dt><dd>Working around platform limits by moving computation off the device; designing a scoring model from published research rather than guesswork.</dd>
+      </dl>
+      </details>
+      <div class="links"><a href="https://github.com/Thoaaoa/score_sommeil" target="_blank">Source code on GitHub →</a></div>
+    </article>
+
+    <article class="detail reveal" id="netconfig">
+      <div class="top"><h3>Network Configuration Generator</h3><span class="kind mono">Personal · ongoing</span></div>
+      <p class="sum">Router configurations generated by an LLM, then deployed and tested automatically in a virtual network lab to measure how often they really work.</p>
+      <div class="chips"><span>Python</span><span>LLM</span><span>OSPF</span><span>containerlab</span></div>
+      <details><summary>Read more</summary>
+      <dl class="steps">
+        <dt>Context</dt><dd>Language models can write network configurations, but a config that "looks right" can still be wrong. I wanted to measure how often it actually works.</dd>
+        <dt>Goal</dt><dd>Generate router configurations with an LLM and test each one automatically on a real (virtual) network.</dd>
+        <dt>Method</dt><dd><ul>
+          <li>Virtual lab with containerlab and FRRouting routers running OSPF.</li>
+          <li>Each generated config is deployed, then checked with three signals: the lab deploys, routers form an OSPF adjacency and can ping each other, and the router logs contain no rejected lines.</li>
+        </ul></dd>
+        <dt>Finding</dt><dd>The third signal is essential: a config with invalid lines still deployed, formed the adjacency and passed the ping test — only the router logs revealed the errors.</dd>
+        <dt>Next</dt><dd>A Python script that chains generation → deployment → verdict, to compute a success rate.</dd>
+      </dl>
+      </details>
+      <div class="links"><a href="https://github.com/Thoaaoa/netconfig_llm" target="_blank">Source code on GitHub →</a></div>
+    </article>
+
+    <article class="detail reveal" id="echoes">
+      <div class="top"><h3>Echoes of the Algorithm</h3><span class="kind mono">School · L3 long project · team of 5</span></div>
+      <p class="sum">An educational 2D adventure game in Java where you progress by solving coding challenges. I built the gameplay core.</p>
+      <div class="chips"><span>Java</span><span>Swing</span><span>OOP</span><span>Git</span></div>
+      <details><summary>Read more</summary>
+      <dl class="steps">
+        <dt>Context</dt><dd>Year-long object-oriented programming project. Our idea: a game in which an AI has taken over a video game, and the player — a developer who lost their memory — must recode it to win it back.</dd>
+        <dt>The game</dt><dd>A top-down 2D adventure game in Java (Swing). The player explores maps made with the Tiled editor and moves forward by completing fill-in-the-blank Java challenges.</dd>
+        <dt>My role</dt><dd>I was responsible for the gameplay core:<ul>
+          <li>the challenge system (challenge, challenge manager and validation result classes) and the in-game code editor, with tolerant answer checking;</li>
+          <li>player movement, collisions and triggers that open a challenge on specific tiles;</li>
+          <li>map transitions and barriers that only open once the required challenges are solved;</li>
+          <li>loading two tilesets and a "walk under the bridge" depth effect;</li>
+          <li>challenges on Java collections (stacks, lists, null and garbage collection).</li>
+        </ul></dd>
+        <dt>Tools</dt><dd>Java, Swing, Git, Tiled (JSON maps), three development iterations with individual reports.</dd>
+        <dt>Lessons</dt><dd>Separating responsibilities between classes, using collections where they fit (Map for triggers, Set for solved challenges), and using AI to understand rather than to write code — I wanted to be able to defend every line I committed.</dd>
+      </dl>
+      <figure class="fig">
+        <img src="assets/echoes-architecture.png" alt="Class diagram of the game: player, map, challenge, save and interface packages" loading="lazy">
+        <figcaption>Simplified architecture of the game (packages player, map, challenge, save and interface). Source: team report, iteration 3.</figcaption>
+      </figure>
+      </details>
+    </article>
+
+    <article class="detail reveal" id="cochlear">
+      <div class="top"><h3>Cochlear Implant Simulation</h3><span class="kind mono">Preparatory class research project · 2025 · team of 2</span></div>
+      <p class="sum">How does a cochlear implant turn sound into something the brain can use — and how can it work better in noise? A Python vocoder to hear speech the way an implant user does.</p>
+      <div class="chips"><span>Python</span><span>NumPy</span><span>SciPy</span><span>Signal processing</span></div>
+      <details><summary>Read more</summary>
+      <dl class="steps">
+        <dt>Context</dt><dd>A cochlear implant helps people with severe sensorineural hearing loss. Its processor splits sound into frequency bands and keeps only the slow energy variations (the envelope) — which is enough to understand speech, but noise makes it much harder.</dd>
+        <dt>Question</dt><dd>How do implants convert acoustic signals into usable information, and how can perception in background noise be improved?</dd>
+        <dt>Method</dt><dd><ul>
+          <li>Compared three ways to extract the envelope: a diode envelope detector (with tuned R and C values), rectification + low-pass filter, and the Hilbert transform.</li>
+          <li>Built a vocoder in Python: band-pass filter bank → envelope extraction → modulation of sine carriers.</li>
+          <li>Tested a standard sentence in three conditions: noisy, cleaned by spectral subtraction, and cleaned by a Wiener filter — then had normal-hearing listeners compare them through the vocoder.</li>
+        </ul></dd>
+        <dt>Takeaways</dt><dd>A simplified model of a complex field, but it showed clear differences between noise-reduction methods — and the trade-off between processing quality and cost (time, size) that implant designers face.</dd>
+      </dl>
+      </details>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>Open to internship opportunities from 2027.</p>
+    <div class="btns">
+      <a class="btn solid" href="mailto:thomas.trautmann@etu.toulouse-inp.fr">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/thomas-trautmann9" target="_blank">LinkedIn</a>
+      <a class="btn" href="https://github.com/Thoaaoa" target="_blank">GitHub</a>
+    </div>
+    <small class="mono">thomas.trautmann@etu.toulouse-inp.fr · © 2026 Thomas Trautmann</small>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
